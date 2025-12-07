@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solucionador Numérico - Métodos Aplicados</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Solucionador Numérico</h1>
+            <p class="subtitle">Aplicación de métodos numéricos a problemas prácticos</p>
+        </header>
+
+        <div class="tabs">
+            <div class="tab active" data-tab="lagrange">Interpolación (Lagrange)</div>
+            <div class="tab" data-tab="biseccion">Raíces (Bisección)</div>
+            <div class="tab" data-tab="simpson">Integrales (Simpson)</div>
+        </div>
+
+        <!-- Interpolación de Lagrange -->
+        <div id="lagrange" class="content-area active">
+            <div class="method-description">
+                <h2>Interpolación de Lagrange</h2>
+                <p class="problem-context">Aplicación práctica: Estimar la temperatura a una hora específica basándose
+                    en mediciones horarias de un día.</p>
+                <p>Este método encuentra un polinomio que pasa exactamente por un conjunto de puntos conocidos,
+                    permitiendo estimar valores intermedios.</p>
+            </div>
+
+            <div class="input-section">
+                <div class="input-group">
+                    <label for="point-count">Número de puntos conocidos:</label>
+                    <select id="point-count">
+                        <option value="3">3 puntos</option>
+                        <option value="4">4 puntos</option>
+                        <option value="5">5 puntos</option>
+                    </select>
+
+                    <div class="points-container" id="lagrange-points">
+                        <!-- Los puntos se generan dinámicamente -->
+                    </div>
+
+                    <button class="btn-add" id="add-point">
+                        <span>+</span> Añadir punto
+                    </button>
+                </div>
+
+                <div class="input-group">
+                    <label for="lagrange-x">Valor a interpolar (hora del día, ej: 14.5 para 14:30):</label>
+                    <input type="number" id="lagrange-x" step="0.1" value="14.5" min="0" max="24">
+
+                    <div style="margin-top: 20px;">
+                        <label for="example-select">Ejemplo práctico:</label>
+                        <select id="example-select">
+                            <option value="custom">Personalizado</option>
+                            <option value="temperature">Temperatura durante el día</option>
+                            <option value="sales">Ventas durante el mes</option>
+                            <option value="growth">Crecimiento de cultivo</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn-calculate" id="calculate-lagrange">
+                    <span>↗</span> Calcular interpolación
+                </button>
+                <button id="reset-lagrange">
+                    <span>↻</span> Restablecer
+                </button>
+            </div>
+
+            <div class="result-section" id="lagrange-result" style="display: none;">
+                <h3 class="result-title">
+                    <span>📊</span> Resultado de interpolación
+                </h3>
+                <div class="result-value" id="lagrange-result-value">0</div>
+                <p id="lagrange-interpretation"></p>
+                <div class="result-details" id="lagrange-details"></div>
+            </div>
+
+            <div class="visualization">
+                <h3>Visualización de puntos y polinomio interpolante</h3>
+                <div class="chart-container">
+                    <canvas id="lagrange-chart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Método de Bisección -->
+        <div id="biseccion" class="content-area">
+            <div class="method-description">
+                <h2>Método de Bisección para Raíces</h2>
+                <p class="problem-context">Aplicación práctica: Encontrar el pH neutro en una reacción química o el
+                    punto de equilibrio en un sistema.</p>
+                <p>Este método encuentra raíces de ecuaciones dividiendo repetidamente un intervalo a la mitad hasta
+                    encontrar una aproximación aceptable.</p>
+            </div>
+
+            <div class="input-section">
+                <div class="input-group">
+                    <label for="function">Función f(x):</label>
+                    <input type="text" id="function" value="x^3 - 6*x^2 + 11*x - 6">
+                    <small>Usar operadores: +, -, *, /, ^, sin(), cos(), tan(), exp(), log(), sqrt()</small>
+                </div>
+
+                <div class="input-group">
+                    <label for="interval-a">Límite inferior del intervalo (a):</label>
+                    <input type="number" id="interval-a" step="0.1" value="0">
+                </div>
+
+                <div class="input-group">
+                    <label for="interval-b">Límite superior del intervalo (b):</label>
+                    <input type="number" id="interval-b" step="0.1" value="4">
+                </div>
+
+                <div class="input-group">
+                    <label for="tolerance">Tolerancia (error máximo):</label>
+                    <input type="number" id="tolerance" step="0.0001" value="0.0001" min="0.00001">
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn-calculate" id="calculate-biseccion">
+                    <span>↗</span> Calcular raíz
+                </button>
+                <button id="reset-biseccion">
+                    <span>↻</span> Restablecer
+                </button>
+            </div>
+
+            <div class="result-section" id="biseccion-result" style="display: none;">
+                <h3 class="result-title">
+                    <span>📐</span> Raíz encontrada
+                </h3>
+                <div class="result-value" id="biseccion-result-value">0</div>
+                <p id="biseccion-interpretation"></p>
+                <div class="result-details" id="biseccion-details"></div>
+            </div>
+
+            <div class="visualization">
+                <h3>Visualización de la función y la raíz encontrada</h3>
+                <div class="chart-container">
+                    <canvas id="biseccion-chart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Regla de Simpson -->
+        <div id="simpson" class="content-area">
+            <div class="method-description">
+                <h2>Integración por Regla de Simpson</h2>
+                <p class="problem-context">Aplicación práctica: Calcular el área bajo una curva de velocidad para
+                    encontrar la distancia recorrida.</p>
+                <p>Este método aproxima el valor de una integral definida usando parábolas para mayor precisión que
+                    métodos simples.</p>
+            </div>
+
+            <div class="input-section">
+                <div class="input-group">
+                    <label for="integral-function">Función f(x) a integrar:</label>
+                    <input type="text" id="integral-function" value="x^2 + 2*x + 1">
+                    <small>Usar operadores: +, -, *, /, ^, sin(), cos(), tan(), exp(), log(), sqrt()</small>
+                </div>
+
+                <div class="input-group">
+                    <label for="integral-a">Límite inferior de integración (a):</label>
+                    <input type="number" id="integral-a" step="0.1" value="0">
+                </div>
+
+                <div class="input-group">
+                    <label for="integral-b">Límite superior de integración (b):</label>
+                    <input type="number" id="integral-b" step="0.1" value="3">
+                </div>
+
+                <div class="input-group">
+                    <label for="simpson-n">Número de subintervalos (n, debe ser par):</label>
+                    <input type="number" id="simpson-n" step="2" value="6" min="2">
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn-calculate" id="calculate-simpson">
+                    <span>↗</span> Calcular integral
+                </button>
+                <button id="reset-simpson">
+                    <span>↻</span> Restablecer
+                </button>
+            </div>
+
+            <div class="result-section" id="simpson-result" style="display: none;">
+                <h3 class="result-title">
+                    <span>📏</span> Valor de la integral
+                </h3>
+                <div class="result-value" id="simpson-result-value">0</div>
+                <p id="simpson-interpretation"></p>
+                <div class="result-details" id="simpson-details"></div>
+            </div>
+
+            <div class="visualization">
+                <h3>Visualización de la función y área bajo la curva</h3>
+                <div class="chart-container">
+                    <canvas id="simpson-chart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>Solucionador Numérico - Métodos aplicados a problemas reales</p>
+            <p>© 2023 - Interpolación de Lagrange | Método de Bisección | Regla de Simpson</p>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
